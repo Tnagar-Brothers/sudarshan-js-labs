@@ -1,0 +1,1 @@
+console.log('Welcome to JavaScript implemmented external to HTML')
