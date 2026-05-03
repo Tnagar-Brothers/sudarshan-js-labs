@@ -88,3 +88,85 @@ Multiplication
 Division
 display
  */
+
+/**
+ * Can we have 2 return statement in the function ?
+ * Yes We can, But only one should be executable
+ */
+
+function userValidation(){
+    let username = "";
+    if(username){
+        return "User  name is valid";
+    }else{
+        return "User name is not valid"
+    }
+}
+
+console.log(userValidation());
+
+/**
+ * Default Parameter
+ */
+
+function gmail(username = "HariLakshmi",password = "password123"){
+    console.log("The default gmail login user is : "+username+" and password is : "+password);
+}
+
+gmail();
+gmail("Ravi Kumar","Testing123");
+
+/**
+ * Optional Arguments
+ */
+
+function iplMatch(organizer,...friends){
+  console.log(`Organizer Name is ${organizer}`);
+  if(friends.length > 0){
+    console.log(`IPL Friends Trip : ${friends}`);
+  }else{
+    console.log(`No Friends are joining with organizer`)
+  }
+}
+
+iplMatch('Vasanth');
+iplMatch('Sudharshan','Maru','Renu','Aravind');
+//iplMatch('Rajesh',22,33,44);
+
+/**
+ * Function Expression/Anonymous Function
+ * 
+ * Usage is when we need to pass one function as a parameter to an another function.
+ */
+
+let square = function(inputValue){
+    return inputValue * inputValue;
+}
+
+console.log(square);
+console.log('Square of input  is : '+square(10));
+
+/**
+ * Arrow Function
+ * 
+ * - Instead of function keyword we have to use (=>) arrow
+ * - When the function has only one line then it will by default have the Return keyword
+ */
+
+// let add = function(a,b){
+//     return a+b;
+// }
+
+let add = (a,b) => a + b;
+
+console.log('Addition is : '+add(10,20));
+
+let fullName = (firstName,lastName) =>{
+    let displayName = firstName+" "+lastName;
+    return displayName;
+}
+
+console.log("Amzon display name is : "+fullName('Mathan',"Chandrasekaran"));
+
+let calculateCurrentExperience = (yearOfJoining,currentYear) => currentYear - yearOfJoining;
+console.log('My Experience is : '+calculateCurrentExperience(2011,2026));
