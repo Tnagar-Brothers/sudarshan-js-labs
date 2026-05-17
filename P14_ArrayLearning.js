@@ -85,3 +85,68 @@ console.log(toStringWithDelimiter);
 
 kvInfo[0] = "KVINFO";
 console.log(kvInfo);
+
+/**
+ * Splice()
+ * - It will add or remove or replace value from an array
+ * - splice(startindex,deleteIndexCount,Value to be inserted)
+ */
+
+kvInfo.splice(4,2,"Selenium-Java","Playwright-TS");
+console.log(kvInfo);
+
+console.log("**********************For Loop************************");
+for (let index = 0; index < kvInfo.length; index++) {
+    const element = kvInfo[index];
+    console.log(element);
+    }
+
+console.log("*******************For Of********************");
+for (const element of kvInfo) {
+    console.log(element);
+}
+
+console.log("*******************For Each********************");
+marks.forEach(mark =>{
+    if(mark >= 35){
+        console.log("Student passed the subject : "+mark);
+    }else{
+        console.log("Student failed in the subject : "+mark);
+    }
+})
+
+/**
+ * map():
+ * - Map method wil accept the call back function to perform some manipulation of each element presence in an array and
+ *   it will return back as an array
+ */
+
+let savingTransactionInINR = [500000,3000000,-35000,-85000,15000,700000,75000,19000];
+let inrToCadConversion = 0.015;
+let nriAccInCad = [];
+for (const trasaction of savingTransactionInINR) {
+    nriAccInCad.push(trasaction * inrToCadConversion);
+}
+console.log(nriAccInCad);
+
+let mapNRIToCad = savingTransactionInINR.map(trasaction => trasaction * inrToCadConversion);
+console.log(mapNRIToCad);
+
+/**
+ * filter():
+ * - filter() method will accept the callback fn to perform some filtering for each element of an array and return the result
+ *   as an array
+ */
+
+const depositTransaction = mapNRIToCad.filter(trasaction => trasaction > 0); 
+const withDrawTransaction = mapNRIToCad.filter(trasaction => trasaction < 0); 
+console.log('Deposited Transactions : '+depositTransaction);
+console.log('With Draw Transactions : '+withDrawTransaction);
+
+/**
+ * Reduce():
+ * - reduce() will accept the callback to perform some maipulation and will return as a single value.
+ */
+
+let accBalance = mapNRIToCad.reduce((accumulator,trasaction) => accumulator + trasaction);
+console.log('Account Balance is : '+accBalance);
