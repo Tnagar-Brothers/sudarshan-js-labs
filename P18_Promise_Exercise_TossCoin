@@ -1,0 +1,17 @@
+function tossCoin() {
+    return new Promise((resolve, reject) => {
+        let coinFlip = Math.random() < 0.5 ? "Heads" : "Tails";
+        setTimeout(() => {
+            if (coinFlip == "Heads") {
+                resolve('Heads = Resolve');
+            } else {
+                reject('Tails = Reject');
+            }
+        }, 3000);
+    });
+}
+
+
+tossCoin()
+    .then(msg => console.log('inside then:'+msg))
+    .catch(msg => console.log('inside catch:'+msg));
